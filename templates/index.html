@@ -1,0 +1,817 @@
+{% extends "base.html" %}
+{% block title %}Home | VisionCount{% endblock %}
+
+{% block content %}
+
+<!-- 🌌 HERO -->
+<section style="
+text-align:center;
+padding:120px 20px;
+background:
+linear-gradient(135deg,#2b0a3d,#5e17eb);
+color:white;
+border-radius:30px;
+margin-bottom:90px;
+position:relative;
+overflow:hidden;
+box-shadow:0 40px 90px rgba(94,23,235,0.45);
+">
+
+<!-- 🔮 Animated gradient overlay -->
+<div style="
+position:absolute;
+inset:0;
+background:
+radial-gradient(circle at 20% 10%, rgba(242,181,255,0.25), transparent 40%),
+radial-gradient(circle at 80% 80%, rgba(94,23,235,0.35), transparent 45%);
+animation: bgMove 16s linear infinite;
+"></div>
+
+<!-- 🧠 AI background image overlay -->
+<div style="
+position:absolute;
+inset:0;
+background:url('https://images.unsplash.com/photo-1581093588401-22f63607c7d0');
+background-size:cover;
+background-position:center;
+opacity:0.08;
+filter:grayscale(100%) contrast(120%);
+"></div>
+
+<!-- ✨ Floating particles -->
+<div style="
+position:absolute;
+width:10px;height:10px;
+background:#f2b5ff;
+border-radius:50%;
+top:30%;left:15%;
+opacity:0.5;
+animation: float 6s ease-in-out infinite;
+"></div>
+
+<div style="
+position:absolute;
+width:14px;height:14px;
+background:#ffffff;
+border-radius:50%;
+top:65%;left:80%;
+opacity:0.4;
+animation: float 8s ease-in-out infinite reverse;
+"></div>
+
+<div style="
+position:absolute;
+width:8px;height:8px;
+background:#d77cff;
+border-radius:50%;
+top:75%;left:35%;
+opacity:0.5;
+animation: float 7s ease-in-out infinite;
+"></div>
+
+<!-- 🌟 CONTENT -->
+<div style="position:relative; z-index:5; animation: fadeUp 1.4s ease forwards;">
+
+<h1 style="
+font-size:3.5rem;
+margin-bottom:18px;
+letter-spacing:1px;
+text-shadow:0 10px 35px rgba(0,0,0,0.6);
+">
+  🔍 VisionCount Face Detection
+</h1>
+
+<p style="
+font-size:1.28rem;
+opacity:0.94;
+max-width:840px;
+margin:auto;
+line-height:1.75;
+text-shadow:0 6px 22px rgba(0,0,0,0.45);
+">
+  A next-generation AI-powered face detection platform that uses
+  Computer Vision and OpenCV to identify human faces in real time
+  directly through your browser.
+</p>
+
+<div style="margin-top:60px;">
+  <a href="{{ url_for('detect') }}"
+     style="
+     display:inline-flex;
+     align-items:center;
+     gap:14px;
+     background:linear-gradient(135deg,#f2b5ff,#d77cff);
+     padding:22px 52px;
+     border-radius:70px;
+     color:#3a0ca3;
+     font-weight:bold;
+     font-size:1.15rem;
+     text-decoration:none;
+     box-shadow:
+       0 0 40px rgba(242,181,255,0.8),
+       0 0 80px rgba(215,124,255,0.65);
+     animation: pulse 2.5s infinite;
+     transition:transform 0.35s ease, box-shadow 0.35s ease;
+     "
+     onmouseover="this.style.transform='scale(1.08)';
+                  this.style.boxShadow='0 0 65px rgba(242,181,255,1), 0 0 110px rgba(215,124,255,0.9)'"
+     onmouseout="this.style.transform='scale(1)';
+                 this.style.boxShadow='0 0 40px rgba(242,181,255,0.8), 0 0 80px rgba(215,124,255,0.65)'">
+     🚀 Start Face Detection
+  </a>
+</div>
+
+</div>
+
+<!-- 🎬 ANIMATIONS -->
+<style>
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes bgMove {
+  from { background-position:0% 0%; }
+  to { background-position:100% 100%; }
+}
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-18px); }
+}
+@keyframes pulse {
+  0% { box-shadow:0 0 40px rgba(242,181,255,0.6); }
+  50% { box-shadow:0 0 75px rgba(242,181,255,0.95); }
+  100% { box-shadow:0 0 40px rgba(242,181,255,0.6); }
+}
+</style>
+
+</section>
+
+
+
+<!-- 🧠 INTRO -->
+<section style="
+color:white;
+text-align:center;
+margin-bottom:90px;
+padding:80px 20px;
+position:relative;
+background:
+radial-gradient(circle at top, rgba(242,181,255,0.12), transparent 45%),
+linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0));
+border-radius:26px;
+box-shadow:0 30px 70px rgba(94,23,235,0.35);
+overflow:hidden;
+">
+
+<section style="
+position:relative;
+padding:90px 20px;
+text-align:center;
+overflow:hidden;
+">
+
+<!-- 🌌 MULTI GLOW BACKGROUND -->
+<div style="
+position:absolute;
+top:-80px;
+left:50%;
+transform:translateX(-50%);
+width:380px;
+height:380px;
+background:#f2b5ff;
+opacity:0.15;
+filter:blur(140px);
+"></div>
+
+<div style="
+position:absolute;
+bottom:-120px;
+right:10%;
+width:260px;
+height:260px;
+background:#7c7cff;
+opacity:0.12;
+filter:blur(130px);
+"></div>
+
+<!-- 🧠 HEADING -->
+<h2 style="
+color:#f2b5ff;
+font-size:2.6rem;
+margin-bottom:18px;
+letter-spacing:1.5px;
+text-shadow:0 6px 25px rgba(242,181,255,0.6);
+">
+🧠 Why VisionCount?
+</h2>
+
+<!-- ✨ SUB DIVIDER -->
+<div style="
+width:90px;
+height:4px;
+margin:18px auto 35px;
+background:linear-gradient(90deg,#f2b5ff,#7c7cff);
+border-radius:10px;
+box-shadow:0 0 18px rgba(242,181,255,0.8);
+"></div>
+
+<!-- 📖 DESCRIPTION -->
+<p style="
+max-width:920px;
+margin:26px auto 60px;
+opacity:0.92;
+font-size:1.18rem;
+line-height:1.85;
+text-shadow:0 4px 18px rgba(0,0,0,0.35);
+">
+VisionCount is designed to demonstrate how artificial intelligence can
+perceive and understand visual information. This project showcases
+the power of AI in real-world scenarios such as security systems,
+smart surveillance, and intelligent applications.
+</p>
+
+<!-- 🧩 VISUAL FEATURE CARDS -->
+<div style="
+max-width:1100px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:28px;
+">
+
+  <!-- CARD 1 -->
+  <div class="vision-card pink">
+    <div class="icon">👁️</div>
+    <h3>Visual Intelligence</h3>
+    <p>
+      Enables machines to see, analyze, and understand human faces using AI models.
+    </p>
+  </div>
+
+  <!-- CARD 2 -->
+  <div class="vision-card violet">
+    <div class="icon">📸</div>
+    <h3>Real-Time Detection</h3>
+    <p>
+      Detects faces instantly from live camera input with OpenCV integration.
+    </p>
+  </div>
+
+  <!-- CARD 3 -->
+  <div class="vision-card cyan">
+    <div class="icon">🛡️</div>
+    <h3>Real-World Use</h3>
+    <p>
+      Ideal for security systems, attendance tracking, and smart monitoring solutions.
+    </p>
+  </div>
+
+</div>
+
+<style>
+.vision-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  border-radius: 20px;
+  padding: 34px 28px;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 28px rgba(0,0,0,0.25);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.vision-card .icon {
+  font-size: 42px;
+  margin-bottom: 16px;
+}
+
+.vision-card h3 {
+  margin-bottom: 10px;
+  font-size: 18px;
+}
+
+.vision-card p {
+  font-size: 15px;
+  opacity: 0.82;
+  line-height: 1.6;
+}
+
+/* 🌈 HOVER EFFECT */
+.vision-card:hover {
+  transform: translateY(-10px) scale(1.03);
+}
+
+/* 🎨 COLOR THEMES */
+.vision-card.pink:hover {
+  box-shadow: 0 0 40px rgba(242,181,255,0.8);
+  border-color: #f2b5ff;
+}
+
+.vision-card.violet:hover {
+  box-shadow: 0 0 40px rgba(124,124,255,0.8);
+  border-color: #7c7cff;
+}
+
+.vision-card.cyan:hover {
+  box-shadow: 0 0 40px rgba(77,221,224,0.9);
+  border-color: #4ddde0;
+}
+</style>
+
+</section>
+
+
+
+<!-- ⚙ HOW IT WORKS -->
+<section style="
+margin-bottom:100px;
+color:white;
+text-align:center;
+padding:80px 20px;
+background:
+radial-gradient(circle at top, rgba(242,181,255,0.12), transparent 45%);
+border-radius:26px;
+box-shadow:0 30px 70px rgba(94,23,235,0.35);
+">
+
+<h2 style="
+color:#f2b5ff;
+font-size:2.5rem;
+margin-bottom:50px;
+text-shadow:0 6px 25px rgba(242,181,255,0.6);
+">
+  ⚙ How VisionCount Works
+</h2>
+
+<div style="
+display:flex;
+flex-wrap:wrap;
+gap:40px;
+justify-content:center;
+">
+
+<!-- CARD 1 -->
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.04)';
+             this.style.boxShadow='0 30px 70px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+max-width:260px;
+padding:28px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04"
+       style="width:100%; border-radius:14px; margin-bottom:18px;"
+       alt="Camera Access">
+
+  📷
+  <h4>Camera Access</h4>
+  <p>The system securely accesses your webcam to capture live video.</p>
+</div>
+
+<!-- CARD 2 -->
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.04)';
+             this.style.boxShadow='0 30px 70px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+max-width:260px;
+padding:28px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995"
+       style="width:100%; border-radius:14px; margin-bottom:18px;"
+       alt="AI Face Detection">
+
+  🧠
+  <h4>Face Recognition Model</h4>
+  <p>OpenCV algorithms scan frames to locate human facial features.</p>
+</div>
+
+<!-- CARD 3 -->
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.04)';
+             this.style.boxShadow='0 30px 70px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+max-width:260px;
+padding:28px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="/static/image7.jpg"
+       style="width:100%; border-radius:14px; margin-bottom:18px;"
+       alt="Live Detection Results">
+
+  🎯
+  <h4>Live Results</h4>
+  <p>Detected faces are highlighted and counted instantly.</p>
+</div>
+
+<!-- CARD 4 -->
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.04)';
+             this.style.boxShadow='0 30px 70px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+max-width:260px;
+padding:28px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="/static/image8.jpg"
+       style="width:100%; border-radius:14px; margin-bottom:18px;"
+       alt="Fast Processing">
+
+  ⚡
+  <h4>Fast Processing</h4>
+  <p>Optimized backend ensures minimal delay and smooth performance.</p>
+</div>
+
+</div>
+</section>
+
+
+<!-- ⭐ FEATURES -->
+<section style="
+color:white;
+text-align:center;
+margin-bottom:100px;
+padding:80px 20px;
+background:
+radial-gradient(circle at top, rgba(242,181,255,0.12), transparent 45%);
+border-radius:26px;
+box-shadow:0 30px 70px rgba(94,23,235,0.35);
+">
+
+<h2 style="
+color:#f2b5ff;
+font-size:2.5rem;
+margin-bottom:50px;
+text-shadow:0 6px 25px rgba(242,181,255,0.6);
+">
+  ⭐ Key Features
+</h2>
+
+<!-- GRID CONTAINER -->
+<div style="
+display:grid;
+grid-template-columns:repeat(4, 1fr);
+gap:35px;
+max-width:1100px;
+margin:0 auto;
+">
+
+<!-- FEATURE CARD -->
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.05)';
+             this.style.boxShadow='0 35px 80px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+padding:26px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+text-align:center;
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="/static/image6.jpg"
+       style="width:100%; height:160px; object-fit:cover;
+              border-radius:14px; margin-bottom:18px;"
+       alt="Real Time Detection">
+
+  ⚡ Real-Time Detection
+</div>
+
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.05)';
+             this.style.boxShadow='0 35px 80px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+padding:26px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+text-align:center;
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="/static/image5.jpg"
+       style="width:100%; height:160px; object-fit:cover;
+              border-radius:14px; margin-bottom:18px;"
+       alt="Accurate Face Counting">
+
+  🎯 Accurate Face Counting
+</div>
+
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.05)';
+             this.style.boxShadow='0 35px 80px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+padding:26px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+text-align:center;
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="/static/image4.jpg"
+       style="width:100%; height:160px; object-fit:cover;
+              border-radius:14px; margin-bottom:18px;"
+       alt="Browser Based AI">
+
+  🌐 Browser-Based AI
+</div>
+
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.05)';
+             this.style.boxShadow='0 35px 80px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+padding:26px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+text-align:center;
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c"
+       style="width:100%; height:160px; object-fit:cover;
+              border-radius:14px; margin-bottom:18px;"
+       alt="Privacy Protection">
+
+  🔒 No Data Storage
+</div>
+
+</div>
+</section>
+
+
+
+<!-- 🧪 USE CASES -->
+<section style="
+color:white;
+text-align:center;
+margin-bottom:100px;
+padding:90px 20px;
+background:
+radial-gradient(circle at top, rgba(242,181,255,0.12), transparent 45%);
+border-radius:26px;
+box-shadow:0 30px 70px rgba(94,23,235,0.35);
+">
+
+<h2 style="
+color:#f2b5ff;
+font-size:2.5rem;
+margin-bottom:20px;
+text-shadow:0 6px 25px rgba(242,181,255,0.6);
+">
+   Use Cases
+</h2>
+
+<p style="
+max-width:850px;
+margin:26px auto 60px;
+font-size:1.18rem;
+line-height:1.8;
+opacity:0.92;
+text-shadow:0 4px 18px rgba(0,0,0,0.35);
+">
+  VisionCount demonstrates how face detection technology can be applied in
+  security monitoring, smart classrooms, attendance systems, retail analytics,
+  and intelligent automation solutions.
+</p>
+
+<!-- USE CASE GRID -->
+<div style="
+display:grid;
+grid-template-columns:repeat(4, 1fr);
+gap:35px;
+max-width:1100px;
+margin:0 auto;
+">
+
+<!-- CARD 1 -->
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.05)';
+             this.style.boxShadow='0 35px 80px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+padding:26px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="/static/image1.jpg"
+       style="width:100%; height:160px; object-fit:cover;
+              border-radius:14px; margin-bottom:18px;"
+       alt="Security Monitoring">
+
+  🔐 <strong>Security Monitoring</strong>
+</div>
+
+<!-- CARD 2 -->
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.05)';
+             this.style.boxShadow='0 35px 80px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+padding:26px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="/static/image2.jpg"
+       style="width:100%; height:160px; object-fit:cover;
+              border-radius:14px; margin-bottom:18px;"
+       alt="Smart Classrooms">
+
+  🎓 <strong>Smart Classrooms</strong>
+</div>
+
+<!-- CARD 3 -->
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.05)';
+             this.style.boxShadow='0 35px 80px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+padding:26px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="https://images.unsplash.com/photo-1554224154-22dec7ec8818"
+       style="width:100%; height:160px; object-fit:cover;
+              border-radius:14px; margin-bottom:18px;"
+       alt="Attendance Systems">
+
+  🧾 <strong>Attendance Systems</strong>
+</div>
+
+<!-- CARD 4 -->
+<div
+onmouseover="this.style.transform='translateY(-12px) scale(1.05)';
+             this.style.boxShadow='0 35px 80px rgba(242,181,255,0.55)'"
+onmouseout="this.style.transform='translateY(0) scale(1)';
+            this.style.boxShadow='0 20px 45px rgba(0,0,0,0.35)'"
+style="
+padding:26px;
+background:rgba(255,255,255,0.08);
+border-radius:20px;
+backdrop-filter:blur(12px);
+box-shadow:0 20px 45px rgba(0,0,0,0.35);
+transition:all 0.35s ease;
+cursor:pointer;
+">
+  <img src="/static/image3.jpg"
+       style="width:100%; height:160px; object-fit:cover;
+              border-radius:14px; margin-bottom:18px;"
+       alt="Retail Analytics">
+
+  🛒 <strong>Retail Analytics</strong>
+</div>
+
+</div>
+</section>
+
+
+<!-- 🛠 TECH STACK -->
+<section style="
+color:white;
+text-align:center;
+margin-bottom:100px;
+padding:90px 20px;
+background:
+radial-gradient(circle at top, rgba(242,181,255,0.12), transparent 45%);
+border-radius:26px;
+box-shadow:0 30px 70px rgba(94,23,235,0.35);
+">
+
+<h2 style="
+color:#f2b5ff;
+font-size:2.5rem;
+margin-bottom:22px;
+text-shadow:0 6px 25px rgba(242,181,255,0.6);
+">
+  🛠 Technology Stack
+</h2>
+
+<p style="
+max-width:850px;
+margin:26px auto 55px;
+font-size:1.18rem;
+line-height:1.8;
+opacity:0.92;
+">
+  Built using <b>Python</b>, <b>Flask</b>, <b>OpenCV</b>,
+  <b>NumPy</b>, <b>HTML</b>, <b>CSS</b>, and <b>JavaScript</b>,
+  VisionCount combines backend intelligence with a modern web interface.
+</p>
+
+<div style="
+display:flex;
+flex-wrap:wrap;
+gap:28px;
+justify-content:center;
+max-width:900px;
+margin:0 auto;
+">
+
+<!-- TECH CHIP -->
+<div
+onmouseover="this.style.transform='translateY(-8px) scale(1.05)';
+             this.style.boxShadow='0 0 35px rgba(242,181,255,0.8)'"
+onmouseout="this.style.transform='none';
+            this.style.boxShadow='0 15px 35px rgba(0,0,0,0.3)'"
+style="
+padding:18px 26px;
+background:rgba(255,255,255,0.08);
+border-radius:50px;
+backdrop-filter:blur(10px);
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+transition:all 0.35s ease;
+cursor:pointer;
+">🐍 Python</div>
+
+<div onmouseover="this.style.transform='translateY(-8px) scale(1.05)';
+                 this.style.boxShadow='0 0 35px rgba(242,181,255,0.8)'"
+     onmouseout="this.style.transform='none';
+                this.style.boxShadow='0 15px 35px rgba(0,0,0,0.3)'"
+style="padding:18px 26px; background:rgba(255,255,255,0.08);
+border-radius:50px; backdrop-filter:blur(10px);
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+transition:all 0.35s ease; cursor:pointer;">
+🌐 Flask</div>
+
+<div onmouseover="this.style.transform='translateY(-8px) scale(1.05)';
+                 this.style.boxShadow='0 0 35px rgba(242,181,255,0.8)'"
+     onmouseout="this.style.transform='none';
+                this.style.boxShadow='0 15px 35px rgba(0,0,0,0.3)'"
+style="padding:18px 26px; background:rgba(255,255,255,0.08);
+border-radius:50px; backdrop-filter:blur(10px);
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+transition:all 0.35s ease; cursor:pointer;">
+👁 OpenCV</div>
+
+<div onmouseover="this.style.transform='translateY(-8px) scale(1.05)';
+                 this.style.boxShadow='0 0 35px rgba(242,181,255,0.8)'"
+     onmouseout="this.style.transform='none';
+                this.style.boxShadow='0 15px 35px rgba(0,0,0,0.3)'"
+style="padding:18px 26px; background:rgba(255,255,255,0.08);
+border-radius:50px; backdrop-filter:blur(10px);
+box-shadow:0 15px 35px rgba(0,0,0,0.3);
+transition:all 0.35s ease; cursor:pointer;">
+📊 NumPy</div>
+
+</div>
+</section>
+
+
+{% endblock %}

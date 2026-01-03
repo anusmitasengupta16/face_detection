@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{% block title %}VisionCount{% endblock %}</title>
+<link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.jpg') }}">
+
+<style>
+/* 🌌 GLOBAL */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(180deg, #3a0ca3, #240046, #12002b);
+    color: white;
+}
+
+/* 🔮 NAVBAR */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, #240046, #3a0ca3);
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 25px rgba(242,181,255,0.25);
+}
+
+nav .logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #f2b5ff;
+    letter-spacing: 1px;
+}
+
+nav .links {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    opacity: 0.9;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -6px;
+    left: 0;
+    background: #f2b5ff;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    opacity: 1;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* 📦 CONTENT */
+.container {
+    padding: 80px 10% 60px;
+    min-height: 70vh;
+}
+
+/* 🦶 FOOTER */
+footer {
+    background: linear-gradient(135deg, #12002b, #240046);
+    padding: 40px 10% 20px;
+    border-top: 1px solid rgba(242,181,255,0.25);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.footer-brand h2 {
+    color: #f2b5ff;
+    margin-bottom: 10px;
+}
+
+.footer-brand p {
+    opacity: 0.75;
+    font-size: 14px;
+}
+
+/* QUICK LINKS */
+.footer-links h3 {
+    color: #f2b5ff;
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    opacity: 0.8;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+    color: #f2b5ff;
+}
+
+.logo{
+  display:flex;
+  align-items:center;      /* vertical alignment fix */
+  gap:10px;                /* space between logo & text */
+  font-size:1.4rem;
+  font-weight:700;
+  color:white;
+}
+
+.logo img{
+  height:35px;
+  width:auto;
+  border-radius:6px;       /* optional – looks cleaner */
+}
+
+
+/* COPYRIGHT */
+.footer-bottom {
+    text-align: center;
+    opacity: 0.6;
+    font-size: 13px;
+}
+
+/* 📱 RESPONSIVE */
+@media (max-width: 900px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .container {
+        padding: 60px 6% 40px;
+    }
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<!-- 🔮 NAVBAR -->
+<nav>
+<div class="logo">
+  <img src="/static/logo.jpg" alt="Logo">
+  <span>VisionCount</span>
+</div>
+
+    <div class="links">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('detect') }}">Detect</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+    </div>
+</nav>
+
+<!-- 📦 PAGE CONTENT -->
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<!-- 🦶 FOOTER -->
+<footer>
+    <div class="footer-grid">
+
+        <!-- BRAND -->
+        <div class="footer-brand">
+            <h2>VisionCount AI</h2>
+            <p>
+                VisionCount is an AI-powered face detection system built using
+                Computer Vision and OpenCV, designed for real-time intelligent analysis.
+            </p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('detect') }}">Detect</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </div>
+
+        <!-- INFO -->
+        <div class="footer-links">
+            <h3>Contact</h3>
+            <a href="#">📧 support@visioncount.ai</a>
+            <a href="#">📍 Kolkata, India</a>
+            <a href="#">⏱ 24/7 AI Support</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2025 VisionCount AI · Built with Flask & Computer Vision
+    </div>
+</footer>
+
+</body>
+</html>
